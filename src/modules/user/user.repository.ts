@@ -1,4 +1,3 @@
-import { error } from "node:console";
 import { eq } from "drizzle-orm";
 import { db } from "../../db";
 import { type NewUser, userTable } from "../../db/schema/users";
