@@ -1,7 +1,19 @@
 import z from "zod";
 
 export const createUserSchema = z.object({
-  name: z.string().trim().min(1).max(255),
-  age: z.int().min(0),
-  email: z.email().max(255).toLowerCase(),
+  name: z
+    .string()
+    .trim()
+    .min(1, { message: "Name is required" })
+    .max(255, { message: "Name cannot exceed 255 characters" }),
+
+  age: z
+    .int({ message: "Age must be an integer" })
+    .min(0, { message: "Age cannot be negative" }),
+
+  email: z
+    .email({ message: "Please provide a valid email address" })
+    .max(255, { message: "Email cannot exceed 255 characters" })
+    .toLowerCase(),
 });
+export type CreateUserInputType = z.infer<typeof createUserSchema>;
