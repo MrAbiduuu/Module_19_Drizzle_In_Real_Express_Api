@@ -16,4 +16,12 @@ export const createUserSchema = z.object({
     .max(255, { message: "Email cannot exceed 255 characters" })
     .toLowerCase(),
 });
+
+export const updateUserSchema = createUserSchema
+  .exactPartial()
+  .refine((data) => Object.keys(data).length > 0, {
+    error: "Send at least one field to update",
+  });
+
 export type CreateUserInputType = z.infer<typeof createUserSchema>;
+export type UpdateUserInputType = z.infer<typeof updateUserSchema>;
